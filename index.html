@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="css/themes.css"/>
   <link rel="stylesheet" href="css/base.css"/>
   <link rel="stylesheet" href="css/pages.css"/>
+  <link rel="stylesheet" href="css/upgrade.css"/>
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#0a0a0f"/>
 </head>
 <body data-theme="gothic">
 
@@ -52,6 +55,7 @@
         <button class="nav-btn" onclick="showPage('gallery', this)">Galeria</button>
         <button class="nav-btn" onclick="showPage('diary', this)">Diário</button>
         <button class="nav-btn" onclick="showPage('info', this)">Sobre nós</button>
+        <button class="nav-btn" onclick="showPage('dreams', this)">Sonhos</button>
       </nav>
 
       <!-- INÍCIO -->
@@ -148,6 +152,19 @@
         </div>
       </div>
 
+      <!-- SONHOS -->
+      <div class="page" id="page-dreams">
+        <div class="card">
+          <p class="section-label">coisas pra viver juntos</p>
+          <form class="dream-form" id="dreamForm">
+            <input class="diary-input" id="dreamInput" placeholder="ex.: ver o pôr do sol na praia" maxlength="120" required/>
+            <button class="diary-submit">adicionar sonho</button>
+          </form>
+          <p id="dreamProgress"></p>
+          <ul id="dreamList"></ul>
+        </div>
+      </div>
+
       <!-- SOBRE NÓS -->
       <div class="page" id="page-info">
         <div class="card">
@@ -191,6 +208,7 @@
   <script src="js/effects.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/upgrade.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,14 @@
+nav { flex-wrap: wrap; justify-content: center; }
+.memory-card { text-align: center; margin-bottom: 24px; }
+.memory-card h2 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: var(--accent2); margin-bottom: 14px; }
+.memory-card img { display: block; width: 100%; max-height: 420px; object-fit: contain; border-radius: 12px; margin-bottom: 10px; }
+.memory-card p { color: var(--text-secondary); margin-bottom: 10px; }
+.dream-form { display: flex; flex-direction: column; gap: 10px; }
+#dreamProgress { color: var(--text-secondary); margin: 18px 0 10px; }
+#dreamList { list-style: none; padding: 0; }
+#dreamList li { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-primary); }
+#dreamList label { display: flex; gap: 10px; cursor: pointer; overflow-wrap: anywhere; }
+#dreamList input { accent-color: var(--accent); }
+#dreamList li:has(:checked) label { text-decoration: line-through; opacity: .6; }
+#dreamList button { background: none; border: 0; color: var(--text-secondary); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .particle, .lock-particle { display: none; } }

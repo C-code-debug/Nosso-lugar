@@ -80,7 +80,7 @@ function renderChatScreen() {
     <form class="chat-form" id="chatForm" style="display:none">
       <button type="button" class="chat-emoji-btn" onclick="toggleEmojiPicker()">☺</button>
       <input type="text" id="chatInput" class="chat-input" placeholder="mensagem..." maxlength="500" autocomplete="off"/>
-      <button type="button" class="chat-audio-btn" id="chatAudioBtn" onmousedown="startRecording()" onmouseup="stopRecording()" ontouchstart="startRecording(event)" ontouchend="stopRecording(event)">🎤</button>
+      <button type="button" class="chat-audio-btn" id="chatAudioBtn" onclick="_isRecording ? stopRecording() : startRecording()">🎤</button>
       <button type="submit" class="chat-send" id="chatSendBtn">➤</button>
     </form>
 
@@ -167,12 +167,14 @@ function startListening() {
   if (_unsubscribe) _unsubscribe();
 
   const { collection, query, orderBy, onSnapshot, limit } = window.firebaseDbLib;
-  const q = query(collection(window.firebaseDb, 'chat'), orderBy('createdAt', 'asc'), limit(200));
+  const q = query(collection(window.firebaseDb, 'chat'), orderBy('createdAt', 'desc'), limit(200));
 
   _unsubscribe = onSnapshot(q, (snap) => {
     _messages = [];
     snap.forEach(doc => _messages.push({ id: doc.id, ...doc.data() }));
-    const isNew = _messages.length > _lastCount && _lastCount > 0;
+    _messages.reverse();
+    const lastId = _messages.at(-1)?.id;
+    const isNew = _lastCount && lastId !== _lastCount && !snap.metadata.hasPendingWrites;
     renderMessages();
     if (isNew) {
       showBadge();
@@ -185,7 +187,7 @@ function startListening() {
         o.start(); o.stop(ctx.currentTime + 0.2);
       } catch(e) {}
     }
-    _lastCount = _messages.length;
+    _lastCount = lastId;
   });
 }
 
@@ -427,7 +429,7 @@ async function startRecording(e) {
 
     _mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) _audioChunks.push(e.data); };
     _mediaRecorder.onstop = async () => {
-      const blob = new Blob(_audioChunks, { type: 'audio/webm' });
+      const blob = new Blob(_audioChunks, { type: _mediaRecorder.mimeType || 'audio/webm' });
       stream.getTracks().forEach(t => t.stop());
       await uploadAudio(blob);
     };
@@ -441,7 +443,7 @@ async function startRecording(e) {
     // Limite de 60s
     _recordTimer = setTimeout(() => stopRecording(), 60000);
 
-    showToast('gravando... solte pra enviar');
+    showToast('gravando... toque em ⏹ pra enviar');
   } catch(e) {
     showToast('permita acesso ao microfone');
     _isRecording = false;
@@ -463,7 +465,7 @@ async function uploadAudio(blob) {
   showToast('enviando áudio...');
   try {
     const formData = new FormData();
-    formData.append('file', blob, `audio_${Date.now()}.webm`);
+    formData.append('file', blob, `audio_${Date.now()}.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`);
     formData.append('upload_preset', CLOUDINARY_PRESET);
     formData.append('folder', 'nosso-lugar/audio');
     formData.append('resource_type', 'video'); // Cloudinary trata áudio como video

@@ -102,14 +102,15 @@ async function uploadFiles(files) {
   if (uploadText) uploadText.textContent = `enviando ${files.length} foto${files.length > 1 ? 's' : ''}...`;
   if (uploadArea) uploadArea.style.pointerEvents = 'none';
 
+  let ok = 0;
   for (const file of files) {
-    try { await uploadSingleFile(file); }
+    try { await uploadSingleFile(file); ok++; }
     catch (err) { console.error('Erro:', err); showToast('erro ao enviar ' + file.name); }
   }
 
   if (uploadText) uploadText.textContent = 'solte fotos aqui ou clique para escolher';
   if (uploadArea) uploadArea.style.pointerEvents = '';
-  showToast(`foto${files.length > 1 ? 's adicionadas' : ' adicionada'} ♥`);
+  if (ok) showToast(`${ok} foto${ok > 1 ? 's adicionadas' : ' adicionada'} ♥`);
   await loadPhotos();
 }
 
@@ -175,9 +176,9 @@ function createPhotoCard(photo, idx) {
   const card = document.createElement('div');
   card.className = 'photo-card';
   card.innerHTML = `
-    <img src="${photo.url}" alt="${photo.caption || 'foto'}" loading="lazy"/>
+    <img src="${photo.url}" alt="${escapeHtml(photo.caption || 'foto')}" loading="lazy"/>
     <div class="photo-overlay">
-      <span class="photo-caption">${photo.caption || (photo.album ? photo.album : '')}</span>
+      <span class="photo-caption">${escapeHtml(photo.caption || photo.album || '')}</span>
     </div>
     <button class="photo-expand" title="expandir">⤢</button>
     <button class="photo-delete" title="remover">✕</button>

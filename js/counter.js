@@ -155,7 +155,7 @@ function createAnniversaryItem(i) {
       <div class="anniversary-date">${formatDate(d)}</div>
       ${defaultNote ? `<div class="anniversary-note">${defaultNote}</div>` : ''}
       <div class="anniversary-desc-wrap">
-        <textarea class="anniversary-desc" placeholder="escreva algo sobre esse mês..." rows="2" data-month="${i}">${savedDesc}</textarea>
+        <textarea class="anniversary-desc" placeholder="escreva algo sobre esse mês..." rows="2" data-month="${i}">${savedDesc.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
         <div class="anniversary-desc-saved" id="saved-${i}">salvo ♥</div>
       </div>
     </div>
